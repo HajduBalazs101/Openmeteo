@@ -1,23 +1,27 @@
 ﻿<Window x:Class="Openmeteo.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Openmeteo"
-        mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
+
         <GroupBox Grid.Column="0" Height="300" VerticalAlignment="Top" Header="Hőmérséklet lekérése">
             <StackPanel Orientation="Vertical">
                 <ComboBox x:Name="varos" Height="20" Width="100" Margin="5" SelectionChanged="Varos_OnSelectionChanged"/>
-                <ComboBox x:Name="nap" Height="20px" Width="100" Margin="5" SelectionChanged="Nap_OnSelectionChanged"/>
+                <ComboBox x:Name="nap" Height="20" Width="100" Margin="5" SelectionChanged="Nap_OnSelectionChanged"/>
                 <ComboBox x:Name="ora" Height="20" Width="100" Margin="5" SelectionChanged="Ora_OnSelectionChanged"/>      
-                <Label x:Name="fok" Content="2.4C" FontSize="30" Width="89"/>
-                <Label x:Name="csap" Content="0mm" FontSize="30" Width="89"/>
+                <Label x:Name="fok" Content="2.4C" FontSize="30" Width="120"/>
+                <Label x:Name="csap" Content="0mm" FontSize="30" Width="120"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Column="1" Height="300" VerticalAlignment="Top" Header="Napi statisztika" Margin="10,0,0,0">
+            <StackPanel Orientation="Vertical" Margin="10">
+                <Label x:Name="napiAtlag" Content="Napi átlag: -" FontSize="18"/>
+                <Label x:Name="napiCsap" Content="Napi össz. csapadék: -" FontSize="18"/>
             </StackPanel>
         </GroupBox>
     </Grid>

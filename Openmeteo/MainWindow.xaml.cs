@@ -48,8 +48,17 @@ public partial class MainWindow : Window
             if (data != null && nap.SelectedIndex >= 0 && ora.SelectedIndex >= 0)
             {
                 int index = nap.SelectedIndex * 24 + ora.SelectedIndex;
-                fok.Content = data.hourly.temperature_2m[index] + "C";
+                double kivalasztottHo = data.hourly.temperature_2m[index];
+
+                fok.Content = kivalasztottHo + "C";
                 csap.Content = data.hourly.precipitation[index] + "mm";
+
+                int napKezdet = nap.SelectedIndex * 24;
+                var napiHomersekletek = data.hourly.temperature_2m.Skip(napKezdet).Take(24);
+                var napiCsapadekok = data.hourly.precipitation.Skip(napKezdet).Take(24);
+
+                napiAtlag.Content = $"{varos.SelectedItem} napi átlag: {Math.Round(napiHomersekletek.Average(), 1)} °C";
+                napiCsap.Content = $"{varos.SelectedItem} napi össz. csapadék: {Math.Round(napiCsapadekok.Sum(), 1)} mm";
             }
         }
         catch (ArgumentOutOfRangeException)
