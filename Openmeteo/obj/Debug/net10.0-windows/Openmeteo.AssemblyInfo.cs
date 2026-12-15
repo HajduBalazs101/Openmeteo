@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Openmeteo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cf496acc6fe8786274f1eedf47ed43af2c615a57")]
 [assembly: System.Reflection.AssemblyProductAttribute("Openmeteo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Openmeteo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
