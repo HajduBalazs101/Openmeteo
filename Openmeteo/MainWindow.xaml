@@ -12,10 +12,11 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <GroupBox Grid.Column="0" Height="300" VerticalAlignment="Top" Header="Hőmérséklet lekérése">
-            <StackPanel Orientation="Horizontal">
-                <ComboBox x:Name="nap" Height="20px" Width="100" Margin="5"></ComboBox>
-                <ComboBox x:Name="ora" Height="20" Width="100" Margin="5"></ComboBox>      
+            <StackPanel Orientation="Vertical">
+                <ComboBox x:Name="nap" Height="20px" Width="100" Margin="5" SelectionChanged="Nap_OnSelectionChanged"/>
+                <ComboBox x:Name="ora" Height="20" Width="100" Margin="5" SelectionChanged="Ora_OnSelectionChanged"/>      
                 <Label x:Name="fok" Content="2.4C" FontSize="30" Width="89"/>
+                <Label x:Name="csap" Content="0mm" FontSize="30" Width="89"/>
             </StackPanel>
         </GroupBox>
     </Grid>

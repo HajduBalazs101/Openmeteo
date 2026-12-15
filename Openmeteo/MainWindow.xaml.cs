@@ -17,7 +17,7 @@ public partial class MainWindow : Window
     HttpClient client = new  HttpClient();
     public Hetnapos data = null;
     private string hetnapos_url =
-        "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m";
+        "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m,precipitation";
 
     public MainWindow()
     {
@@ -46,10 +46,27 @@ public partial class MainWindow : Window
 
     private void GetHo()
     {
-        if (data != null)
+        try
         {
-            int index = nap.SelectedIndex * 24 + ora.SelectedIndex;
-            fok.Content = data.hourly.temperature_2m[index] + "C";
+            if (data != null)
+            {
+                int index = nap.SelectedIndex * 24 + ora.SelectedIndex;
+                fok.Content = data.hourly.temperature_2m[index] + "C";
+                csap.Content = data.hourly.precipitation[index] + "mm";
+            }
         }
+        catch (ArgumentOutOfRangeException ex)
+        {
+        }
+    }
+
+    private void Nap_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        GetHo();
+    }
+
+    private void Ora_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        GetHo();
     }
 }
