@@ -8,17 +8,26 @@ public partial class MainWindow : Window
     public Hetnapos? data = null;
     public Hetnapos? bpData = null;
 
-    private string miskolc_url = "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m,precipitation";
     private string budapest_url = "https://api.open-meteo.com/v1/forecast?latitude=47.4984&longitude=19.0404&hourly=temperature_2m,precipitation";
-    private string london_url = "https://api.open-meteo.com/v1/forecast?latitude=51.5085&longitude=-0.1257&hourly=temperature_2m,precipitation";
-    private string paris_url = "https://api.open-meteo.com/v1/forecast?latitude=48.8534&longitude=2.3488&hourly=temperature_2m,precipitation";
-    private string munchen_url = "https://api.open-meteo.com/v1/forecast?latitude=48.1374&longitude=11.5755&hourly=temperature_2m,precipitation";
 
     public MainWindow()
     {
         InitializeComponent();
-        varos.ItemsSource = new List<string> { "Miskolc", "Budapest", "London", "Paris", "München" };
-        varos.SelectedIndex = 0;
+        Kereses("Miskolc");
+    }
+
+    private async void Kereses(string varosNev)
+    {
+        Varos? talalt = await VarosService.GetVaros(varosNev);
+        if (talalt != null)
+        {
+            helyszinLabel.Content = $"{talalt.name} ({talalt.country})";
+            LoadOpenMeteo(talalt.GetUrl());
+        }
+        else
+        {
+            MessageBox.Show("Nem található ilyen város!");
+        }
     }
 
     private async void LoadOpenMeteo(string url)
@@ -47,6 +56,14 @@ public partial class MainWindow : Window
         }
     }
 
+    private void Kereses_Click(object sender, RoutedEventArgs e)
+    {
+        if (!string.IsNullOrWhiteSpace(varosInput.Text))
+        {
+            Kereses(varosInput.Text.Trim());
+        }
+    }
+
     private void GetHo()
     {
         try
@@ -63,8 +80,8 @@ public partial class MainWindow : Window
                 var napiHomersekletek = data.hourly.temperature_2m.Skip(napKezdet).Take(24);
                 var napiCsapadekok = data.hourly.precipitation.Skip(napKezdet).Take(24);
 
-                napiAtlag.Content = $"{varos.SelectedItem} napi átlag: {Math.Round(napiHomersekletek.Average(), 1)} °C";
-                napiCsap.Content = $"{varos.SelectedItem} napi össz. csapadék: {Math.Round(napiCsapadekok.Sum(), 1)} mm";
+                napiAtlag.Content = $"Napi átlag: {Math.Round(napiHomersekletek.Average(), 1)} °C";
+                napiCsap.Content = $"Napi össz. csapadék: {Math.Round(napiCsapadekok.Sum(), 1)} mm";
 
                 if (bpData != null)
                 {
@@ -72,31 +89,13 @@ public partial class MainWindow : Window
                     double diff = Math.Round(kivalasztottHo - bpHo, 1);
 
                     bpFok.Content = $"Budapest ugyanekkor: {bpHo} °C";
-                    kulonbseg.Content = $"Különbség ({varos.SelectedItem} - BP): {diff} °C";
+                    kulonbseg.Content = $"Különbség: {diff} °C";
                 }
             }
         }
         catch (ArgumentOutOfRangeException)
         {
         }
-    }
-
-    private void Varos_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (varos.SelectedItem == null) return;
-
-        string valasztott = varos.SelectedItem.ToString()!;
-        string url = valasztott switch
-        {
-            "Miskolc" => miskolc_url,
-            "Budapest" => budapest_url,
-            "London" => london_url,
-            "Paris" => paris_url,
-            "München" => munchen_url,
-            _ => miskolc_url
-        };
-
-        LoadOpenMeteo(url);
     }
 
     private void Nap_OnSelectionChanged(object sender, SelectionChangedEventArgs e) => GetHo();
