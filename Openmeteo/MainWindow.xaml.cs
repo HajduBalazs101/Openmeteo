@@ -6,6 +6,7 @@ namespace Openmeteo;
 public partial class MainWindow : Window
 {
     public Hetnapos? data = null;
+    public Hetnapos? bpData = null;
 
     private string miskolc_url = "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m,precipitation";
     private string budapest_url = "https://api.open-meteo.com/v1/forecast?latitude=47.4984&longitude=19.0404&hourly=temperature_2m,precipitation";
@@ -23,6 +24,11 @@ public partial class MainWindow : Window
     private async void LoadOpenMeteo(string url)
     {
         data = await HetnaposService.GetHetnapos(url);
+        if (bpData == null)
+        {
+            bpData = await HetnaposService.GetHetnapos(budapest_url);
+        }
+
         if (data != null)
         {
             List<string> napok = new List<string>();
@@ -59,6 +65,15 @@ public partial class MainWindow : Window
 
                 napiAtlag.Content = $"{varos.SelectedItem} napi átlag: {Math.Round(napiHomersekletek.Average(), 1)} °C";
                 napiCsap.Content = $"{varos.SelectedItem} napi össz. csapadék: {Math.Round(napiCsapadekok.Sum(), 1)} mm";
+
+                if (bpData != null)
+                {
+                    double bpHo = bpData.hourly.temperature_2m[index];
+                    double diff = Math.Round(kivalasztottHo - bpHo, 1);
+
+                    bpFok.Content = $"Budapest ugyanekkor: {bpHo} °C";
+                    kulonbseg.Content = $"Különbség ({varos.SelectedItem} - BP): {diff} °C";
+                }
             }
         }
         catch (ArgumentOutOfRangeException)
